@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "hero": {
+      "type": "brew-hero",
+      "settings": {}
+    },
+    "roasts": {
+      "type": "brew-featured-collection",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "brew-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "roast",
+            "title": "Roasted after you order",
+            "text": "Every bag is roasted in the days before it ships, never pulled from a warehouse shelf."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "pause",
+            "title": "Skip, pause or cancel",
+            "text": "Going away or drowning in beans? Change your schedule online before the next roast date. No fees, no calls."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivered on your rhythm",
+            "text": "Weekly, fortnightly or monthly, in recyclable packaging that fits through the letterbox."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Traceable beans",
+            "text": "Each roast names the farm or cooperative it came from, so you know who grew your coffee."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "brew-testimonials",
+      "blocks": {
+        "t1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The bag lands, I open it, and the whole kitchen smells like a cafe. I have not bought supermarket coffee since.",
+            "name": "Sample customer",
+            "detail": "Replace with a real review",
+            "rating": 5
+          }
+        },
+        "t2": {
+          "type": "quote",
+          "settings": {
+            "quote": "Pausing for a fortnight when I was away took ten seconds. That alone sold me.",
+            "name": "Sample customer",
+            "detail": "Replace with a real review",
+            "rating": 5
+          }
+        },
+        "t3": {
+          "type": "quote",
+          "settings": {
+            "quote": "The tasting notes on each bag are honest, and the medium roast is now my default.",
+            "name": "Sample customer",
+            "detail": "Replace with a real review",
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "brew-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I skip or pause a delivery?",
+            "answer": "<p>Yes. Skip, pause or cancel any time before your next roast date from your account page.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How fresh is the coffee?",
+            "answer": "<p>We roast to order and ship within 48 hours, so most bags reach you within a week of roasting.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you grind the beans?",
+            "answer": "<p>Choose whole bean, filter or espresso grind at checkout. Whole bean keeps flavour longest.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I change my roast or delivery day?",
+            "answer": "<p>Open your account, choose Subscriptions, and edit the roast, grind or frequency. Changes apply from the next order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    },
+    "signup": {
+      "type": "brew-signup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "roasts",
+    "benefits",
+    "testimonials",
+    "faq",
+    "signup"
+  ]
+}
