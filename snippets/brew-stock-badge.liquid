@@ -1,0 +1,34 @@
+{% doc %}
+  Small status badge for a product: Sold out / Low stock / Sale / New.
+
+  @param {product} product - Shopify product object
+  @param {number} [threshold] - show "Only N left" below this quantity (default 5)
+
+  @example
+  {% render 'brew-stock-badge', product: product, threshold: 5 %}
+{% enddoc %}
+
+{%- liquid
+  assign brew_threshold = threshold | default: 5
+  assign brew_variant = product.selected_or_first_available_variant
+  assign brew_label = ''
+  assign brew_tone = ''
+
+  if product.available == false
+    assign brew_label = 'Sold out'
+    assign brew_tone = 'out'
+  elsif brew_variant.inventory_management == 'shopify' and brew_variant.inventory_quantity > 0 and brew_variant.inventory_quantity < brew_threshold
+    assign brew_label = 'Only ' | append: brew_variant.inventory_quantity | append: ' left'
+    assign brew_tone = 'low'
+  elsif product.compare_at_price > product.price
+    assign brew_label = 'Sale'
+    assign brew_tone = 'sale'
+  elsif product.tags contains 'new'
+    assign brew_label = 'New roast'
+    assign brew_tone = 'new'
+  endif
+-%}
+
+{%- if brew_label != blank -%}
+  <span class="brew-badge brew-badge--{{ brew_tone }}">{{ brew_label }}</span>
+{%- endif -%}

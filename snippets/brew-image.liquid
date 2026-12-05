@@ -1,0 +1,33 @@
+{% doc %}
+  Renders a responsive, CLS-safe image (srcset + sizes + width/height).
+
+  @param {image} image - Shopify image object
+  @param {string} [sizes] - sizes attribute, defaults to 100vw
+  @param {string} [class] - CSS class
+  @param {boolean} [eager] - true for above-the-fold images (eager + fetchpriority high)
+
+  @example
+  {% render 'brew-image', image: section.settings.image, sizes: '(min-width: 900px) 50vw, 100vw', eager: true %}
+{% enddoc %}
+
+{%- if image != blank -%}
+  {%- liquid
+    assign brew_sizes = sizes | default: '100vw'
+    assign brew_loading = 'lazy'
+    assign brew_priority = 'auto'
+    if eager
+      assign brew_loading = 'eager'
+      assign brew_priority = 'high'
+    endif
+  -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      widths: '400, 600, 900, 1200, 1600',
+      sizes: brew_sizes,
+      class: class,
+      loading: brew_loading,
+      fetchpriority: brew_priority
+  }}
+{%- endif -%}
