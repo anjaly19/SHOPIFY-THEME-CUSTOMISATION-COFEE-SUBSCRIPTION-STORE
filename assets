@@ -1,0 +1,245 @@
+/* Brew & Bean: custom navigation header
+   Tokens live in brew-landing.css; fallbacks here so the header works on every page. */
+.brew-header {
+  --_ink: var(--brew-ink, #2a1b14);
+  --_chalk: var(--brew-chalk, #f1f3ee);
+  --_pine: var(--brew-pine, #23402f);
+  --_crema: var(--brew-crema, #c98a2b);
+  --_line: rgba(42, 27, 20, 0.14);
+  background: var(--_chalk);
+  color: var(--_ink);
+  border-bottom: 1px solid var(--_line);
+  font-family: var(--font-body-family, system-ui, sans-serif);
+}
+
+/* Keep the header pinned while scrolling (the section wrapper must be the sticky element) */
+.shopify-section-group-header-group:has(.brew-header) {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brew-header__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+}
+
+.brew-header__logo {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.brew-header__logo img { height: 40px; width: auto; }
+.brew-header__wordmark {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Desktop nav ---------- */
+.brew-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.brew-nav__item { position: relative; }
+.brew-nav__row { display: flex; align-items: center; }
+
+.brew-nav__link {
+  display: inline-block;
+  padding: 0.6rem 0.8rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.5rem;
+  border-bottom: 2px solid transparent;
+}
+.brew-nav__link:hover,
+.brew-nav__link:focus-visible { border-bottom-color: var(--_crema); }
+.brew-nav__link.is-active { border-bottom-color: var(--_pine); font-weight: 600; }
+
+.brew-nav__expand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 0.4rem 0.6rem 0;
+  margin-left: -0.5rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.brew-nav__expand .icon { width: 1rem; transition: transform 0.2s; }
+.brew-nav__expand[aria-expanded='true'] .icon { transform: rotate(180deg); }
+
+.brew-nav__sub {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  min-width: 240px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid var(--_line);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(42, 27, 20, 0.12);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+.brew-nav__item--parent:hover > .brew-nav__sub,
+.brew-nav__item--parent:focus-within > .brew-nav__sub,
+.brew-nav__item--parent.is-open > .brew-nav__sub {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.brew-nav__sublink {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 1.4rem;
+}
+.brew-nav__sublink:hover,
+.brew-nav__sublink:focus-visible { background: var(--brew-mist, #dde3da); }
+.brew-nav__sublink.is-active { color: var(--_pine); font-weight: 600; }
+
+.brew-nav__group {
+  display: block;
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 1.2rem;
+  color: rgba(42, 27, 20, 0.65);
+}
+.brew-nav__nested { list-style: none; margin: 0; padding: 0; }
+
+.brew-nav__cta {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 0.7rem 1.3rem;
+  background: var(--_pine);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.brew-nav__cta:hover { background: var(--_ink); }
+.brew-nav__cta:focus-visible,
+.brew-nav__link:focus-visible,
+.brew-nav__sublink:focus-visible,
+.brew-header__icon:focus-visible,
+.brew-header__toggle:focus-visible,
+.brew-nav__expand:focus-visible { outline: 3px solid var(--_crema); outline-offset: 2px; }
+
+/* ---------- Tools ---------- */
+.brew-header__tools { display: flex; align-items: center; gap: 0.25rem; }
+.brew-header__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: inherit;
+}
+.brew-header__icon svg { width: 2.2rem; height: 2.2rem; }
+.brew-header .cart-count-bubble {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.2rem;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  padding: 0 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--_crema);
+  color: var(--_ink);
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.brew-header__toggle { display: none; }
+
+/* ---------- Mobile nav ---------- */
+@media (max-width: 989px) {
+  .brew-header__bar { grid-template-columns: auto 1fr auto; gap: 0.5rem; padding: 0.6rem 1rem; }
+  .brew-header__logo { justify-self: center; }
+
+  .brew-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-left: -1rem;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  .brew-header__toggle svg { width: 2.2rem; height: 2.2rem; }
+  .brew-header__toggle-close { display: none; }
+  .brew-header__toggle[aria-expanded='true'] .brew-header__toggle-open { display: none; }
+  .brew-header__toggle[aria-expanded='true'] .brew-header__toggle-close { display: inline; }
+
+  .brew-header__icon--account { display: none; }
+
+  .brew-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--_chalk);
+    border-bottom: 1px solid var(--_line);
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding: 0.5rem 1rem 1.5rem;
+    display: none;
+  }
+  .brew-nav.is-open { display: block; }
+  .brew-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .brew-nav__item { border-bottom: 1px solid var(--_line); }
+  .brew-nav__row { justify-content: space-between; }
+  .brew-nav__link { flex: 1; font-size: 1.7rem; padding: 1.2rem 0.25rem; border-bottom: 0; }
+  .brew-nav__link.is-active { color: var(--_pine); }
+  .brew-nav__expand { padding: 1.2rem 0.75rem; margin: 0; }
+
+  .brew-nav__sub {
+    position: static;
+    display: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 0 0 0.75rem 0.75rem;
+  }
+  .brew-nav__item--parent:hover > .brew-nav__sub,
+  .brew-nav__item--parent:focus-within > .brew-nav__sub { display: none; }
+  .brew-nav__item--parent.is-open > .brew-nav__sub { display: block; }
+  .brew-nav__sublink { font-size: 1.6rem; padding: 0.8rem 0.5rem; }
+
+  .brew-nav__item--cta { border-bottom: 0; padding-top: 1.25rem; }
+  .brew-nav__cta { display: block; margin: 0; text-align: center; font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brew-nav__sub, .brew-nav__expand .icon { transition: none; }
+}
