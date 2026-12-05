@@ -1,0 +1,64 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+{%- assign brew_collection = section.settings.collection -%}
+
+<section class="brew-section" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap">
+    <div class="brew-collection__head">
+      <h2 class="brew-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if brew_collection != blank and section.settings.show_view_all -%}
+        <a class="brew-collection__link" href="{{ brew_collection.url }}">View all {{ brew_collection.products_count }} roasts</a>
+      {%- endif -%}
+    </div>
+
+    <ul class="brew-grid">
+      {%- if brew_collection != blank and brew_collection.products_count > 0 -%}
+        {%- for product in brew_collection.products limit: section.settings.product_count -%}
+          <li class="brew-product">
+            <a href="{{ product.url }}">
+              <div class="brew-product__media">
+                {% render 'brew-image',
+                  image: product.featured_media.preview_image,
+                  sizes: '(min-width: 900px) 25vw, 50vw',
+                  class: 'brew-product__img'
+                %}
+                {% render 'brew-stock-badge', product: product, threshold: section.settings.low_stock_threshold %}
+              </div>
+              <h3 class="brew-product__title">{{ product.title | escape }}</h3>
+              <p class="brew-product__price">
+                {{ product.price | money }}
+                {%- if product.compare_at_price > product.price -%}
+                  <s>{{ product.compare_at_price | money }}</s>
+                {%- endif -%}
+              </p>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li class="brew-product">
+            <div class="brew-product__media">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
+            <h3 class="brew-product__title">Example roast {{ i }}</h3>
+            <p class="brew-product__price">{{ 1800 | money }}</p>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brew featured collection",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "This month's roasts", "label": "Heading" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_count", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Products to show" },
+    { "type": "range", "id": "low_stock_threshold", "min": 2, "max": 20, "step": 1, "default": 5, "label": "Show \"Only N left\" below" },
+    { "type": "checkbox", "id": "show_view_all", "default": true, "label": "Show \"View all\" link" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "presets": [{ "name": "Brew featured collection" }]
+}
+{% endschema %}

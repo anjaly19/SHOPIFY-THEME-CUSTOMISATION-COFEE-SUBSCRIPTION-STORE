@@ -1,0 +1,62 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="brew-section brew-hero" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap brew-hero__grid">
+    <div class="brew-hero__copy">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="brew-h1">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="brew-lede">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      <div class="brew-hero__actions">
+        {%- if section.settings.cta_label != blank -%}
+          <a class="brew-btn" href="{{ section.settings.cta_link | default: routes.collections_url }}">{{ section.settings.cta_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="brew-btn brew-btn--ghost" href="{{ section.settings.secondary_link | default: routes.collections_url }}">{{ section.settings.secondary_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="brew-hero__media">
+      {%- if section.settings.image != blank -%}
+        {% render 'brew-image',
+          image: section.settings.image,
+          sizes: '(min-width: 900px) 45vw, 100vw',
+          class: 'brew-hero__img',
+          eager: true
+        %}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'brew-hero__placeholder' }}
+      {%- endif -%}
+      {%- if section.settings.stamp_title != blank -%}
+        <div class="brew-hero__stamp">
+          <strong>{{ section.settings.stamp_title | escape }}</strong>
+          <span>{{ section.settings.stamp_note | escape }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brew hero",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Coffee that arrives the week it was roasted.", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "default": "Pick your roast, pick your pace. We roast in small batches and post it to your door on a schedule you can pause any time.", "label": "Subheading" },
+    { "type": "text", "id": "cta_label", "default": "Build your subscription", "label": "Primary button label" },
+    { "type": "url", "id": "cta_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "default": "Browse single bags", "label": "Secondary button label" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "header", "content": "Roast stamp" },
+    { "type": "text", "id": "stamp_title", "default": "Roasted to order", "label": "Stamp title" },
+    { "type": "text", "id": "stamp_note", "default": "Ships within 48 hours", "label": "Stamp note" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "presets": [{ "name": "Brew hero" }]
+}
+{% endschema %}

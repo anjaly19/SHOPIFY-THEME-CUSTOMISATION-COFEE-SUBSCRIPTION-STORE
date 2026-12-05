@@ -1,0 +1,182 @@
+{{ 'brew-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brew-header.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign brew_menu = linklists[section.settings.menu]
+  assign brew_cta_label = section.settings.cta_label
+  assign brew_cta_link = section.settings.cta_link
+-%}
+
+<header class="brew-header" data-brew-header>
+  <div class="brew-header__bar">
+    <button
+      type="button"
+      class="brew-header__toggle"
+      aria-expanded="false"
+      aria-controls="brew-nav-panel"
+      data-brew-menu-toggle
+    >
+      <span class="brew-header__toggle-open">{{ 'icon-hamburger.svg' | inline_asset_content }}</span>
+      <span class="brew-header__toggle-close">{{ 'icon-close.svg' | inline_asset_content }}</span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <a class="brew-header__logo" href="{{ routes.root_url }}">
+      {%- if section.settings.logo != blank -%}
+        {{
+          section.settings.logo
+          | image_url: width: 400
+          | image_tag: widths: '200, 400', height: 40, loading: 'eager', alt: shop.name
+        }}
+      {%- else -%}
+        <span class="brew-header__wordmark">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="brew-nav" id="brew-nav-panel" aria-label="Primary" data-brew-nav>
+      <ul class="brew-nav__list">
+        {%- for link in brew_menu.links -%}
+          {%- liquid
+            assign is_active = false
+            if link.active or link.child_active
+              assign is_active = true
+            endif
+          -%}
+          {%- if link.links.size > 0 -%}
+            <li class="brew-nav__item brew-nav__item--parent" data-brew-parent>
+              <div class="brew-nav__row">
+                <a
+                  class="brew-nav__link{% if is_active %} is-active{% endif %}"
+                  href="{{ link.url }}"
+                  {% if link.current %}aria-current="page"{% endif %}
+                >
+                  {{- link.title -}}
+                </a>
+                <button
+                  type="button"
+                  class="brew-nav__expand"
+                  aria-expanded="false"
+                  aria-controls="brew-sub-{{ forloop.index }}"
+                  data-brew-expand
+                >
+                  {{ 'icon-caret.svg' | inline_asset_content }}
+                  <span class="visually-hidden">Show {{ link.title }} links</span>
+                </button>
+              </div>
+              <ul class="brew-nav__sub" id="brew-sub-{{ forloop.index }}">
+                {%- for child in link.links -%}
+                  <li>
+                    {%- if child.links.size > 0 -%}
+                      <span class="brew-nav__group">{{ child.title }}</span>
+                      <ul class="brew-nav__nested">
+                        {%- for grandchild in child.links -%}
+                          <li>
+                            <a
+                              href="{{ grandchild.url }}"
+                              class="brew-nav__sublink{% if grandchild.active %} is-active{% endif %}"
+                              {% if grandchild.current %}aria-current="page"{% endif %}
+                            >
+                              {{- grandchild.title -}}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- else -%}
+                      <a
+                        href="{{ child.url }}"
+                        class="brew-nav__sublink{% if child.active %} is-active{% endif %}"
+                        {% if child.current %}aria-current="page"{% endif %}
+                      >
+                        {{- child.title -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </li>
+          {%- else -%}
+            <li class="brew-nav__item">
+              <a
+                class="brew-nav__link{% if is_active %} is-active{% endif %}"
+                href="{{ link.url }}"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{- link.title -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if brew_cta_label != blank and brew_cta_link != blank -%}
+          <li class="brew-nav__item brew-nav__item--cta">
+            <a class="brew-nav__cta" href="{{ brew_cta_link }}">{{ brew_cta_label }}</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="brew-header__tools">
+      <a class="brew-header__icon" href="{{ routes.search_url }}">
+        {{ 'icon-search.svg' | inline_asset_content }}
+        <span class="visually-hidden">Search</span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="brew-header__icon brew-header__icon--account" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">
+          {{ 'icon-account.svg' | inline_asset_content }}
+          <span class="visually-hidden">Account</span>
+        </a>
+      {%- endif -%}
+      <a class="brew-header__icon brew-header__icon--cart" href="{{ routes.cart_url }}" id="cart-icon-bubble">
+        {%- if cart == empty -%}
+          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+        {%- else -%}
+          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        {%- endif -%}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Brew header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Main menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (optional, shop name is used if empty)"
+    },
+    {
+      "type": "header",
+      "content": "Highlighted call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "default": "Start a subscription",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ]
+}
+{% endschema %}

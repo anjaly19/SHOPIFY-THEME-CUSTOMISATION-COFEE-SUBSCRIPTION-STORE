@@ -1,0 +1,58 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+{%- assign brew_form_id = 'BrewSignup-' | append: section.id -%}
+
+<section class="brew-section brew-section--pine brew-signup" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap brew-signup__grid">
+    <div>
+      <h2 class="brew-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="brew-lede">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div>
+      {%- form 'customer', id: brew_form_id, class: 'brew-signup__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, landing-page">
+        <label class="visually-hidden" for="{{ brew_form_id }}-email">Email address</label>
+        <input
+          id="{{ brew_form_id }}-email"
+          type="email"
+          name="contact[email]"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+          value="{{ form.email }}"
+          {% if form.errors %}aria-invalid="true" aria-describedby="{{ brew_form_id }}-error"{% endif %}
+        >
+        <button type="submit" class="brew-btn brew-btn--crema">{{ section.settings.button_label | escape }}</button>
+
+        {%- if form.errors -%}
+          <p class="brew-signup__msg brew-signup__msg--error" id="{{ brew_form_id }}-error" role="alert">
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </p>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p class="brew-signup__msg" role="status">{{ section.settings.success_message | escape }}</p>
+        {%- endif -%}
+      {%- endform -%}
+      <p class="brew-signup__fine">{{ section.settings.fine_print | escape }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brew signup",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Get first pick of every new roast", "label": "Heading" },
+    { "type": "textarea", "id": "text", "default": "One email when a new roast lands. Early access to small-batch releases and 10% off your first bag.", "label": "Text" },
+    { "type": "text", "id": "button_label", "default": "Join the list", "label": "Button label" },
+    { "type": "text", "id": "success_message", "default": "You're on the list. Check your inbox.", "label": "Success message" },
+    { "type": "text", "id": "fine_print", "default": "No spam. Unsubscribe in one click.", "label": "Fine print" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "presets": [{ "name": "Brew signup" }]
+}
+{% endschema %}

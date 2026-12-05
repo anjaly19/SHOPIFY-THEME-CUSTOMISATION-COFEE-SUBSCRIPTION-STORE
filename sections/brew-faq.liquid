@@ -1,0 +1,71 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="brew-section brew-section--mist" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap brew-faq__grid">
+    <div>
+      <h2 class="brew-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="brew-lede">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="brew-faq__list">
+      {%- for block in section.blocks -%}
+        <details
+          class="brew-faq__item"
+          {% if section.settings.single_open %}name="brew-faq-{{ section.id }}"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="brew-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} FAQPage structured data so search engines can show the answers {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | strip_html | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brew FAQ",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Questions, answered", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Intro text" },
+    { "type": "checkbox", "id": "single_open", "default": true, "label": "Only keep one answer open at a time" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "default": "Can I skip or pause a delivery?", "label": "Question" },
+        { "type": "richtext", "id": "answer", "default": "<p>Yes. Skip, pause or cancel any time before your next roast date.</p>", "label": "Answer" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    { "name": "Brew FAQ", "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="brew-section brew-section--mist" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap brew-benefits__grid">
+    <div class="brew-benefits__intro">
+      <h2 class="brew-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="brew-lede">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="brew-benefits__list">
+      {%- for block in section.blocks -%}
+        <li class="brew-benefit" {{ block.shopify_attributes }}>
+          {% render 'brew-icon', name: block.settings.icon %}
+          <div>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brew benefits",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Why subscribe", "label": "Heading" },
+    { "type": "textarea", "id": "text", "default": "Less shopping, fresher coffee, no lock-in.", "label": "Intro text" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "roast",
+          "options": [
+            { "value": "roast", "label": "Flame" },
+            { "value": "truck", "label": "Delivery" },
+            { "value": "pause", "label": "Pause" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "cup", "label": "Cup" },
+            { "value": "star", "label": "Star" }
+          ]
+        },
+        { "type": "text", "id": "title", "default": "Roasted after you order", "label": "Title" },
+        { "type": "textarea", "id": "text", "default": "Every bag is roasted in the days before it ships, never pulled from a warehouse shelf.", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Brew benefits",
+      "blocks": [{ "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }]
+    }
+  ]
+}
+{% endschema %}

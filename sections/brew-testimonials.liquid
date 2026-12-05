@@ -1,0 +1,52 @@
+{{ 'brew-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="brew-section" style="--brew-pad: {{ section.settings.padding }}px;">
+  <div class="brew-wrap">
+    <h2 class="brew-h2">{{ section.settings.heading | escape }}</h2>
+
+    <ul class="brew-quotes">
+      {%- for block in section.blocks -%}
+        {%- assign brew_rating = block.settings.rating -%}
+        <li {{ block.shopify_attributes }}>
+          <figure class="brew-quote">
+            <p class="brew-quote__stars" role="img" aria-label="{{ brew_rating }} out of 5 stars">
+              {%- for i in (1..5) -%}{%- if i <= brew_rating -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}
+            </p>
+            <blockquote>{{ block.settings.quote | escape }}</blockquote>
+            <figcaption>
+              <strong>{{ block.settings.name | escape }}</strong>
+              {{ block.settings.detail | escape }}
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brew testimonials",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "What subscribers say", "label": "Heading" },
+    { "type": "range", "id": "padding", "min": 24, "max": 140, "step": 4, "unit": "px", "default": 72, "label": "Vertical padding" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "default": "The bag lands, I open it, and the whole kitchen smells like a cafe.", "label": "Quote" },
+        { "type": "text", "id": "name", "default": "Customer name", "label": "Name" },
+        { "type": "text", "id": "detail", "default": "Subscriber", "label": "Detail" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Rating" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "Brew testimonials", "blocks": [{ "type": "quote" }, { "type": "quote" }, { "type": "quote" }] }
+  ]
+}
+{% endschema %}
